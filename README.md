@@ -25,27 +25,27 @@ Repo nay la ban Spring Boot cua web "Tong hop on tap HUBT", trong do frontend ti
 
 ```text
 .
-├── build.gradle.kts
-├── compose.yaml
-├── README.md
-├── src
-│   ├── main
-│   │   ├── java/com/ilcde/firstproject
-│   │   │   ├── HubtReviewPlatformApplication.java
-│   │   │   ├── DemoController.java
-│   │   │   ├── LeaderboardController.java
-│   │   │   ├── LeaderboardEntry.java
-│   │   │   ├── LeaderboardService.java
-│   │   │   └── SecurityConfig.java
-│   │   └── resources
-│   │       ├── application.properties
-│   │       └── static
-│   │           ├── index.html
-│   │           ├── app.js
-│   │           ├── styles.css
-│   │           └── *-question-data.js
-│   └── test/java/com/ilcde/firstproject
-└── gradle/wrapper
+|-- build.gradle.kts
+|-- compose.yaml
+|-- README.md
+|-- gradle/wrapper
+`-- src
+    |-- main
+    |   |-- java/com/ilcde/firstproject
+    |   |   |-- HubtReviewPlatformApplication.java
+    |   |   |-- DemoController.java
+    |   |   |-- LeaderboardController.java
+    |   |   |-- LeaderboardEntry.java
+    |   |   |-- LeaderboardService.java
+    |   |   `-- SecurityConfig.java
+    |   `-- resources
+    |       |-- application.properties
+    |       `-- static
+    |           |-- index.html
+    |           |-- app.js
+    |           |-- styles.css
+    |           `-- *-question-data.js
+    `-- test/java/com/ilcde/firstproject
 ```
 
 ## Chay local
