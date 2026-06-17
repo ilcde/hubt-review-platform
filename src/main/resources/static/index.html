@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tổng hợp ôn tập HUBT</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <div class="brand">
+          <div class="brand-mark" id="brandMark" aria-hidden="true">DB</div>
+          <div>
+            <p class="eyebrow">HUBT</p>
+            <h1>Tổng hợp ôn tập HUBT</h1>
+          </div>
+        </div>
+
+        <section class="subject-panel" aria-label="Chọn môn học">
+          <p class="eyebrow">Môn học</p>
+          <div class="subject-switch" id="subjectSwitch"></div>
+        </section>
+
+        <nav class="nav-list" id="mainNav">
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <span data-icon="layout-dashboard"></span>
+            Tổng quan
+          </button>
+          <button class="nav-item" data-view="exam" type="button">
+            <span data-icon="timer"></span>
+            Thi thử
+          </button>
+          <button class="nav-item" data-view="practice" type="button">
+            <span data-icon="list-checks"></span>
+            Ngân hàng câu hỏi
+          </button>
+          <button class="nav-item" data-view="knowledge" type="button">
+            <span data-icon="book-open"></span>
+            Kiến thức
+          </button>
+          <button class="nav-item" data-view="tips" type="button">
+            <span data-icon="sparkles"></span>
+            Mẹo thi
+          </button>
+          <button class="nav-item" data-view="progress" type="button">
+            <span data-icon="chart"></span>
+            Tiến độ
+          </button>
+          <button class="nav-item" data-view="leaderboard" type="button">
+            <span data-icon="trophy"></span>
+            Bảng xếp hạng
+          </button>
+        </nav>
+
+        <section class="music-panel" aria-label="Nhạc học tập">
+          <div class="music-head">
+            <p class="eyebrow">Nhạc học tập</p>
+            <strong>YouTube</strong>
+          </div>
+          <label class="music-field">
+            <span>Link hoặc video ID</span>
+            <input id="youtubeInput" type="text" placeholder="youtube.com/watch?v=..." />
+          </label>
+          <div class="music-actions">
+            <button class="secondary-btn small-btn" id="loadMusicBtn" type="button">
+              <span data-icon="play"></span>
+              Phát
+            </button>
+            <button class="icon-btn sidebar-icon" id="stopMusicBtn" type="button" title="Dừng nhạc">
+              <span data-icon="pause"></span>
+            </button>
+          </div>
+          <p class="music-status" id="musicStatus">Chưa chọn nhạc</p>
+          <div class="music-frame-wrap hidden" id="musicFrameWrap">
+            <iframe
+              id="youtubePlayer"
+              title="YouTube music player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span id="sourceFooter">Biên soạn từ cau_hoi_on_tap_moi.docx</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="subjectSubtitle">Cơ sở dữ liệu quan hệ</p>
+            <h2 id="viewTitle">Tổng quan ôn tập</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" id="themeToggle" type="button" title="Đổi giao diện">
+              <span data-icon="sun"></span>
+            </button>
+            <button class="primary-btn" id="quickExamBtn" type="button">
+              <span data-icon="play"></span>
+              Vào thi thử
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboardView" data-title="Tổng quan ôn tập">
+          <div class="hero-band">
+            <div class="hero-copy">
+              <p class="eyebrow" id="heroEyebrow">4 nhóm trọng tâm</p>
+              <h3 id="heroTitle">Ôn đúng bộ 60 câu: CSDL & mô hình, RBTV, phụ thuộc hàm Armstrong, EER/UML.</h3>
+              <p class="muted" id="heroDescription">
+                Ngân hàng câu hỏi lấy từ file mới, có đáp án và giải thích để luyện trước khi vào phòng thi.
+              </p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-jump="exam" type="button">
+                  <span data-icon="timer"></span>
+                  Thi thử ngay
+                </button>
+                <button class="secondary-btn" data-jump="knowledge" type="button">
+                  <span data-icon="book-open"></span>
+                  Ôn kiến thức
+                </button>
+              </div>
+            </div>
+            <div class="schema-visual" aria-label="Minh họa lược đồ quan hệ">
+              <div class="schema-node node-primary">
+                <strong>SINHVIEN</strong>
+                <span>MaSV, HoTen, Lop</span>
+              </div>
+              <div class="schema-node">
+                <strong>DANGKY</strong>
+                <span>MaSV, MaMH, Diem</span>
+              </div>
+              <div class="schema-node node-accent">
+                <strong>MONHOC</strong>
+                <span>MaMH, TenMH, SoTC</span>
+              </div>
+              <div class="schema-line line-a"></div>
+              <div class="schema-line line-b"></div>
+            </div>
+          </div>
+
+          <div class="stats-grid" id="statsGrid"></div>
+
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Lộ trình</p>
+              <h3>Đi từ nhận diện dạng bài đến luyện đề</h3>
+            </div>
+          </div>
+          <div class="topic-grid" id="topicOverview"></div>
+        </section>
+
+        <section class="view" id="examView" data-title="Thi thử">
+          <div class="exam-setup" id="examSetup">
+            <div class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Thi thử</p>
+                  <h3>Tùy chỉnh đề</h3>
+                </div>
+              </div>
+              <form class="setup-grid" id="examForm">
+                <label class="field">
+                  <span>Số câu</span>
+                  <select id="questionCount"></select>
+                </label>
+                <label class="field">
+                  <span>Thời gian</span>
+                  <input id="examMinutes" type="number" min="5" max="180" value="45" />
+                </label>
+                <label class="field">
+                  <span>Chế độ giờ</span>
+                  <label class="switch-row">
+                    <input id="infiniteTime" type="checkbox" />
+                    <span>Không giới hạn thời gian</span>
+                  </label>
+                </label>
+                <label class="field">
+                  <span>Chế độ đáp án</span>
+                  <label class="switch-row">
+                    <input id="instantFeedback" type="checkbox" />
+                    <span>Xem đáp án ngay sau mỗi câu</span>
+                  </label>
+                </label>
+                <label class="field">
+                  <span>Mức độ</span>
+                  <select id="difficultyFilter">
+                    <option value="all">Tất cả</option>
+                    <option value="Cơ bản">Cơ bản</option>
+                    <option value="Vận dụng">Vận dụng</option>
+                  </select>
+                </label>
+                <fieldset class="topic-picker" id="topicPicker">
+                  <legend>Dạng bài</legend>
+                </fieldset>
+                <button class="primary-btn wide" type="submit">
+                  <span data-icon="play"></span>
+                  Bắt đầu
+                </button>
+              </form>
+            </div>
+
+            <div class="panel compact-panel">
+              <p class="eyebrow">Đề gợi ý</p>
+              <div class="recommend-list">
+                <button class="preset-btn" data-preset="balanced" type="button">
+                  <strong>Đề cân bằng</strong>
+                  <span>40 câu · 45 phút · đủ 4 nhóm</span>
+                </button>
+                <button class="preset-btn" data-preset="focus" type="button">
+                  <strong>Tăng tốc RBTV</strong>
+                  <span>35 câu · 40 phút · RBTV + CSDL</span>
+                </button>
+                <button class="preset-btn" data-preset="theory" type="button">
+                  <strong>PTH & mô hình hóa</strong>
+                  <span>20 câu · 35 phút · Armstrong + EER/UML</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-runner hidden" id="examRunner">
+            <div class="exam-toolbar">
+              <div>
+                <p class="eyebrow">Đang làm bài</p>
+                <h3 id="examProgressTitle">Câu 1</h3>
+              </div>
+              <div class="exam-actions">
+                <div class="timer" id="timerDisplay">45:00</div>
+                <button class="secondary-btn" id="pauseExamBtn" type="button">
+                  <span data-icon="pause"></span>
+                  Tạm dừng
+                </button>
+                <button class="danger-btn" id="submitExamBtn" type="button">
+                  <span data-icon="send"></span>
+                  Nộp bài
+                </button>
+              </div>
+            </div>
+            <div class="exam-layout">
+              <article class="question-panel" id="currentQuestion"></article>
+              <aside class="question-map" id="questionMap" aria-label="Danh sách câu hỏi"></aside>
+            </div>
+          </div>
+
+          <div class="results-panel hidden" id="resultsPanel"></div>
+        </section>
+
+        <section class="view" id="practiceView" data-title="Ngân hàng câu hỏi">
+          <div class="filter-bar">
+            <label class="search-field">
+              <span data-icon="search"></span>
+              <input id="questionSearch" type="search" placeholder="Tìm theo RBTV, DBMS, Armstrong, UML..." />
+            </label>
+            <select id="practiceTopic"></select>
+            <select id="practiceDifficulty">
+              <option value="all">Tất cả mức độ</option>
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Vận dụng">Vận dụng</option>
+            </select>
+          </div>
+          <div class="question-bank" id="questionBank"></div>
+        </section>
+
+        <section class="view" id="knowledgeView" data-title="Kiến thức ôn tập">
+          <div class="tabs" id="knowledgeTabs"></div>
+          <div class="knowledge-grid" id="knowledgeContent"></div>
+        </section>
+
+        <section class="view" id="tipsView" data-title="Mẹo thi">
+          <div class="tips-layout" id="tipsContent"></div>
+        </section>
+
+        <section class="view" id="leaderboardView" data-title="Bảng xếp hạng">
+          <div class="leaderboard-view-layout">
+            <div class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Online</p>
+                  <h3>Bảng xếp hạng chung</h3>
+                </div>
+                <button class="secondary-btn" id="refreshLeaderboardBtn" type="button">
+                  <span data-icon="chart"></span>
+                  Tải lại
+                </button>
+              </div>
+              <p class="leaderboard-status" id="leaderboardStatusMain">Đang tải leaderboard...</p>
+              <div id="leaderboardListMain" class="leaderboard-list leaderboard-list-large"></div>
+            </div>
+
+            <div class="panel compact-panel">
+              <p class="eyebrow">Tên thi đấu</p>
+              <h3 class="compact-title">Điền tên để điểm của bạn được lưu lên BXH</h3>
+              <label class="field">
+                <span>Tên của bạn</span>
+                <input id="leaderboardNameInput" maxlength="32" placeholder="Ví dụ: Tuệ HUBT" />
+              </label>
+              <button class="primary-btn wide" id="saveLeaderboardNameBtn" type="button">
+                <span data-icon="check"></span>
+                Lưu tên
+              </button>
+              <p class="leaderboard-status" id="leaderboardNameStatus">Chưa có tên. Sau khi thi xong, bạn cần nhập tên để lên bảng.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="progressView" data-title="Tiến độ">
+          <div class="progress-layout">
+            <div class="panel">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Kết quả</p>
+                  <h3>Lịch sử thi thử</h3>
+                </div>
+                <button class="danger-btn" id="resetProgressBtn" type="button">
+                  <span data-icon="trash"></span>
+                  Xóa tiến độ
+                </button>
+              </div>
+              <div id="historyList" class="history-list"></div>
+            </div>
+            <div class="progress-side">
+              <div class="panel compact-panel">
+                <div class="section-heading tight-heading">
+                  <div>
+                    <p class="eyebrow">Xếp hạng</p>
+                    <h3>Leaderboard</h3>
+                  </div>
+                  <button class="danger-btn" id="resetLeaderboardBtn" type="button">
+                    <span data-icon="trash"></span>
+                    Xóa BXH
+                  </button>
+                </div>
+                <p class="leaderboard-status" id="leaderboardStatus">Đang chuẩn bị leaderboard...</p>
+                <div id="leaderboardList" class="leaderboard-list"></div>
+              </div>
+              <div class="panel compact-panel">
+                <p class="eyebrow">Theo dạng bài</p>
+                <div id="topicProgress" class="topic-progress"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="question-data.js"></script>
+    <script src="cpp-question-data.js"></script>
+    <script src="python-question-data.js"></script>
+    <script src="tin2-question-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
